@@ -1,25 +1,22 @@
 const express = require("express");
-const bodyParser = require("body-parser");
 const fetch = require("node-fetch");
 
 const app = express();
-app.use(bodyParser.json());
+app.use(express.json());
 
-// 🔴 YAHAN KUCH BHI CHANGE NAHI KARNA (Render me env vars aayengi)
-const BOT_TOKEN = process.env.8368743972:AAHHW3Mz2EiJKJZOr6MrSQkHFr6Wu2m8evo;
-const CHAT_ID = process.env.8452044178;
+// ENV variables
+const BOT_TOKEN = process.env.BOT_TOKEN;
+const CHAT_ID = process.env.CHAT_ID;
 
 app.post("/send", async (req, res) => {
   try {
     const { plan, username, phone } = req.body;
 
-    const message = 
+    const message =
 `📸 Instagram Followers (DEMO)
--------------------------
 Plan: ${plan}
 Username: ${username}
-Phone: ${phone}
--------------------------`;
+Phone: ${phone}`;
 
     await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: "POST",
@@ -31,13 +28,13 @@ Phone: ${phone}
     });
 
     res.json({ success: true });
-  } catch (error) {
-    res.json({ success: false });
+  } catch (e) {
+    console.error(e);
+    res.status(500).json({ success: false });
   }
 });
 
-// 🔴 Render PORT
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
-  console.log("Server running on port " + PORT);
+  console.log("Server running on port", PORT);
 });
